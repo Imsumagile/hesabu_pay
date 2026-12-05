@@ -1,0 +1,324 @@
+{
+  "brand": {
+    "name": "Hesabu Pay",
+    "tagline": "Commercial Fleet Ledger Infrastructure • Tanzania"
+  },
+  "nav": {
+    "howItWorks": "How It Works",
+    "features": "Features",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "login": "Login",
+    "startFree": "Start Free",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
+  },
+  "hero": {
+    "eyebrow": "COMMERCIAL FLEET LEDGER INFRASTRUCTURE • TANZANIA",
+    "title": "Every shilling, every vehicle, every day — in one trusted record.",
+    "subtitle": "Track daily, weekly, or monthly hesabu across any commercial vehicle—Boda Boda, Bajaji, Daladala, and more—with custom agreements per vehicle. Eliminate notebook disputes with automatic SMS receipts to drivers and conductors, real-time arrears tracking, and clear net profit after fuel and garage expenses.",
+    "primaryCta": "Register Your Vehicle Free",
+    "secondaryCta": "Explore Live Preview"
+  },
+  "preview": {
+    "headerTitle": "Today's Hesabu — Live Demo",
+    "headerDate": "Thursday • Africa/Dar_es_Salaam",
+    "summaryExpected": "Expected",
+    "summaryCollected": "Collected",
+    "summaryArrears": "Remaining Arrears",
+    "tapHint": "Select a vehicle or toggle its status to preview the instant SMS receipt",
+    "status": {
+      "PAID": "PAID",
+      "PARTIAL": "PARTIAL",
+      "MISSED": "MISSED"
+    },
+    "actions": {
+      "markPaid": "Paid",
+      "markPartial": "Partial",
+      "markMissed": "Missed"
+    },
+    "crewLabel": "Crew",
+    "smsHeader": "INSTANT CREW SMS RECEIPT PREVIEW",
+    "smsRecipientsLabel": "Queued for",
+    "smsNoteMissed": "No payment SMS sent — day is logged as missed in the arrears ledger."
+  },
+  "proof": {
+    "m1Value": "100%",
+    "m1Label": "Immutable audit ledger",
+    "m1Desc": "Every payment entry is permanent; corrections are recorded as audited adjustments.",
+    "m2Value": "< 2 Mins",
+    "m2Label": "Daily fleet check-in time",
+    "m2Desc": "One-tap buttons to confirm full, partial, or missed remittances across your fleet.",
+    "m3Value": "Instant SMS",
+    "m3Label": "Crew receipt confirmations",
+    "m3Desc": "Works on any basic feature phone—no smartphone or data plan needed by drivers."
+  },
+  "features": {
+    "eyebrow": "CORE CAPABILITIES",
+    "title": "Built for the reality of Tanzanian transport.",
+    "subtitle": "Replace fragile paper notebooks (daftari) with a vehicle-level financial ledger.",
+    "cards": [
+      {
+        "num": "01",
+        "title": "Daily Ledger",
+        "desc": "One-tap Paid, Partial, or Missed logging per vehicle with automatic carry-forward of arrears that shrink automatically when operators catch up."
+      },
+      {
+        "num": "02",
+        "title": "Automated Crew SMS",
+        "desc": "Instant Swahili or English SMS confirmation sent to the driver (and conductor on Daladala) every time a payment is recorded."
+      },
+      {
+        "num": "03",
+        "title": "Expenses & Net Profit",
+        "desc": "Log fuel (mafuta), repairs (gereji), and fines (faini) separately from operator hesabu to see true monthly net vehicle profit."
+      },
+      {
+        "num": "04",
+        "title": "Custom Vehicle Agreements",
+        "desc": "Set any negotiated hesabu rate, billing cycle (daily, weekly, monthly), custom rest days, and historical crew assignments per vehicle."
+      }
+    ]
+  },
+  "workflow": {
+    "eyebrow": "CONTROL PLANE WORKFLOW",
+    "title": "Four steps to run your fleet with total clarity.",
+    "subtitle": "No more guessing who paid, how much arrears remain, or what garage repairs cost you this month.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Agreements",
+        "desc": "Configure each vehicle's negotiated hesabu rate, frequency (daily/weekly/monthly), and rest days."
+      },
+      {
+        "step": "02",
+        "title": "Collections",
+        "desc": "Record cash or mobile money remittances in seconds, optimized for 3G/4G connections."
+      },
+      {
+        "step": "03",
+        "title": "Confirmation",
+        "desc": "Automatic SMS receipts notify the driver and conductor immediately to prevent disputes."
+      },
+      {
+        "step": "04",
+        "title": "Profit & Arrears",
+        "desc": "Track cumulative arrears, separate garage costs, and net vehicle profit in real time."
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "TRANSPARENT PRICING",
+    "title": "Start free today, scale as your fleet grows.",
+    "subtitle": "No hidden fees. Put your first vehicles on a trusted digital ledger in minutes.",
+    "starter": {
+      "badge": "GET STARTED",
+      "name": "Starter Plan",
+      "price": "Free",
+      "period": "Forever up to 2 vehicles",
+      "desc": "Ideal for owners moving their first Boda or Bajaji off paper notebooks.",
+      "cta": "Start Free Now",
+      "features": [
+        "Up to 2 vehicles (Boda, Bajaji, or Daladala)",
+        "Unlimited daily hesabu logs",
+        "Automatic arrears & partial payment tracking",
+        "Expense logging (fuel, garage, fines)",
+        "100 SMS receipts / month"
+      ]
+    },
+    "fleet": {
+      "badge": "RECOMMENDED",
+      "name": "Fleet Plan (Tajiri)",
+      "price": "TZS 5,000",
+      "period": "/ vehicle / month",
+      "desc": "For growing fleet owners who want unlimited SMS receipts and exportable financial reports.",
+      "cta": "Start with Fleet Plan",
+      "features": [
+        "Unlimited vehicles",
+        "Unlimited SMS crew receipts",
+        "Print-ready PDF & CSV financial exports",
+        "Full historical driver & conductor log",
+        "8:00 AM EAT owner reminder SMS for unlogged days"
+      ]
+    }
+  },
+  "faq": {
+    "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+    "title": "Practical answers for vehicle owners.",
+    "items": [
+      {
+        "q": "Can I set a different hesabu agreement for each vehicle?",
+        "a": "Yes. Hesabu Pay never forces default rates by vehicle type. Each vehicle has its own effective-dated agreement—you configure the exact TZS amount (e.g., 12,000/= for a Boda, 30,000/= for a Bajaji, or 95,000/= for a Daladala) and choose Daily, Weekly, or Monthly billing. Updating a rate never alters historical arrears."
+      },
+      {
+        "q": "Do my drivers need a smartphone to use Hesabu Pay?",
+        "a": "No. Only you (the owner) log into the app. Your drivers and conductors automatically receive standard SMS receipts on any basic feature phone whenever you record a payment."
+      },
+      {
+        "q": "How do rest days work?",
+        "a": "Inside each vehicle's agreement, you select custom rest days (for example, Sundays). On those dates, expected hesabu is automatically TZS 0 (REST_DAY) so operators never accrue false arrears."
+      },
+      {
+        "q": "What happens when a vehicle is in the garage for repairs?",
+        "a": "Switch the vehicle status to 'Maintenance (Garage)' or 'Inactive'. While inactive, daily obligations are set to TZS 0 (INACTIVE_GARAGE) with zero arrears accrued, and you can log the repair cost separately under Expenses."
+      },
+      {
+        "q": "How secure is my fleet and operator data?",
+        "a": "All sessions use HTTP-only encrypted JWT cookies, passwords are protected with Argon2id, payment entries are strictly immutable, and your data complies with the Tanzania Personal Data Protection Act (PDPA)."
+      }
+    ]
+  },
+  "footer": {
+    "description": "Authoritative daily hesabu, arrears, and net-profit ledger infrastructure for commercial vehicle owners in Tanzania.",
+    "location": "Dar es Salaam, Tanzania • EAT (UTC+3)",
+    "pdpaTitle": "Privacy & Compliance (PDPA)",
+    "pdpaText": "Hesabu Pay complies with the Tanzania Personal Data Protection Act (PDPA). Owner, vehicle, and crew records are encrypted and never sold or shared with third parties.",
+    "linksTitle": "Quick Links",
+    "accountTitle": "Account",
+    "copyright": "© 2026 Hesabu Pay. All rights reserved."
+  },
+  "auth": {
+    "securityFootnote": "Protected by Argon2id hashing, 1-hour encrypted sessions, and Tanzania PDPA.",
+    "password": {
+      "show": "Show password",
+      "hide": "Hide password"
+    },
+    "register": {
+      "badge": "OWNER REGISTRATION",
+      "title": "Create Your Hesabu Pay Account",
+      "subtitle": "Enter your details and verify your mobile number once via SMS OTP.",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "e.g. Mzee Juma Bakari",
+      "phoneLabel": "Mobile Number",
+      "phonePlaceholder": "0712 345 678 or +255712345678",
+      "phoneHint": "Accepts 07..., 06..., 255..., or +255...",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Minimum 8 characters",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter your password",
+      "languageLabel": "Preferred Language",
+      "langSw": "Kiswahili (Default)",
+      "langEn": "English",
+      "pdpaLabel": "I agree to the collection and secure processing of my data under the Tanzania Personal Data Protection Act (PDPA).",
+      "submit": "Create Account",
+      "submitting": "Sending OTP...",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Login here"
+    },
+    "login": {
+      "badge": "WELCOME BACK",
+      "title": "Log in to Hesabu Pay",
+      "subtitle": "Enter your registered mobile number and password to open your fleet ledger.",
+      "resetSuccess": "Your password has been reset successfully. Please log in with your new password.",
+      "sessionExpired": "Your 1-hour session has expired. Please log in again.",
+      "phoneLabel": "Mobile Number",
+      "phonePlaceholder": "0712 345 678",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotLink": "Forgot Password?",
+      "submit": "Login",
+      "submitting": "Signing in...",
+      "noAccount": "Don't have an account yet?",
+      "registerLink": "Create Account"
+    },
+    "verifyOtp": {
+      "badgeRegister": "REGISTRATION VERIFICATION",
+      "badgeRecovery": "PASSWORD RECOVERY",
+      "titleRegister": "Verify Your Mobile Number",
+      "titleRecovery": "Enter Verification Code (OTP)",
+      "subtitle": "We sent a 6-character alphanumeric code to",
+      "codeLabel": "6-Character OTP Code",
+      "codePlaceholder": "A7K2M9",
+      "validityLabel": "Expires in:",
+      "expiredBadge": "OTP code expired",
+      "submit": "Verify Code",
+      "submitting": "Verifying...",
+      "resend": "Resend OTP",
+      "resendIn": "Resend in {seconds}s",
+      "resending": "Sending...",
+      "resentSuccess": "A new OTP code has been sent.",
+      "devBoxTitle": "DEVELOPMENT OTP (DEV MODE ONLY)",
+      "devBoxDesc": "Displayed only when NODE_ENV=development and OTP_DEV_DISPLAY=true.",
+      "copyBtn": "Copy",
+      "copiedBtn": "Copied",
+      "backToRegister": "Back to Registration",
+      "backToLogin": "Back to Login"
+    },
+    "forgot": {
+      "badge": "ACCOUNT RECOVERY",
+      "title": "Forgot Your Password?",
+      "subtitle": "Enter your registered Tanzanian mobile number to receive a 6-character recovery OTP.",
+      "phoneLabel": "Registered Mobile Number",
+      "phonePlaceholder": "0712 345 678",
+      "submit": "Request OTP",
+      "submitting": "Requesting...",
+      "privacyNote": "For security, if an account exists for this mobile number, an SMS verification code will be sent shortly.",
+      "backToLogin": "Back to Login"
+    },
+    "reset": {
+      "badge": "NEW PASSWORD",
+      "title": "Set a New Password",
+      "subtitle": "Choose a strong password of at least 8 characters. All existing sessions will be signed out.",
+      "passwordLabel": "New Password",
+      "passwordPlaceholder": "Minimum 8 characters",
+      "confirmPasswordLabel": "Confirm New Password",
+      "confirmPasswordPlaceholder": "Re-enter new password",
+      "submit": "Reset Password",
+      "submitting": "Updating...",
+      "backToLogin": "Back to Login"
+    },
+    "errors": {
+      "NAME_REQUIRED": "Please enter your full name (at least 2 characters).",
+      "NAME_TOO_LONG": "Full name is too long.",
+      "PHONE_REQUIRED": "Please enter your mobile number.",
+      "INVALID_TZ_PHONE": "Enter a valid Tanzanian mobile number (e.g. 0712345678 or +255712345678).",
+      "PASSWORD_REQUIRED": "Please enter your password.",
+      "PASSWORD_TOO_SHORT": "Password must be at least 8 characters long.",
+      "PASSWORD_TOO_LONG": "Password is too long.",
+      "CONFIRM_PASSWORD_REQUIRED": "Please confirm your password.",
+      "PASSWORDS_DO_NOT_MATCH": "Passwords do not match.",
+      "PDPA_CONSENT_REQUIRED": "You must accept the Tanzania PDPA consent notice to create an account.",
+      "INVALID_OTP_FORMAT": "Enter a valid 6-character alphanumeric OTP code.",
+      "PHONE_ALREADY_REGISTERED": "This mobile number is already registered. Please log in or reset your password.",
+      "OTP_RATE_LIMITED": "Too many OTP requests. Please wait a few minutes before requesting another code.",
+      "LOGIN_RATE_LIMITED": "Too many failed login attempts. Please try again in 15 minutes.",
+      "INVALID_CREDENTIALS": "Invalid mobile number or password.",
+      "NO_PENDING_REGISTRATION": "Your pending registration session expired. Please complete the registration form again.",
+      "INVALID_OTP_CODE": "Incorrect verification code. Remaining attempts: {remaining}.",
+      "OTP_EXPIRED": "This OTP code has expired (10 minutes). Please request a new code.",
+      "OTP_MAX_ATTEMPTS_EXCEEDED": "Maximum of 5 verification attempts reached. Please request a new OTP.",
+      "INVALID_OR_EXPIRED_OTP": "Invalid or expired verification code. Please request a new OTP.",
+      "RESET_SESSION_INVALID_OR_EXPIRED": "Password reset authorization expired or was already used. Please start over.",
+      "SMS_DELIVERY_FAILED": "Unable to deliver SMS right now. Please try again.",
+      "CSRF_ORIGIN_MISMATCH": "Request blocked due to invalid origin.",
+      "GENERIC_ERROR": "Something went wrong. Please try again."
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "overview": "Overview",
+      "daily": "Daily Hesabu",
+      "vehicles": "Vehicles",
+      "arrears": "Arrears",
+      "expenses": "Expenses",
+      "reports": "Reports",
+      "settings": "Settings",
+      "logout": "Logout",
+      "loggingOut": "Signing out..."
+    },
+    "home": {
+      "welcomeEyebrow": "OWNER COMMAND CENTER",
+      "welcomeTitle": "Welcome, {name}",
+      "welcomeSubtitle": "Your account is verified and isolated. Every vehicle, agreement, and ledger record belongs strictly to your authenticated Owner ID.",
+      "kpiExpected": "Today's Expected",
+      "kpiCollected": "Today's Collected",
+      "kpiPending": "Pending Vehicles",
+      "kpiArrears": "Overdue Arrears",
+      "accountCardTitle": "Account Security Status",
+      "verifiedPhone": "Verified Phone",
+      "sessionRule": "1-hour encrypted JWT session active",
+      "nextMilestoneBadge": "NEXT MILESTONE: FLEET & AGREEMENTS",
+      "nextMilestoneDesc": "Vehicle fleet onboarding (Boda, Bajaji, Daladala), configurable agreements, and crew assignments connect in Step 3."
+    }
+  }
+}

@@ -1,0 +1,303 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Locale {
+  sw
+  en
+}
+
+enum OtpPurpose {
+  REGISTRATION
+  PASSWORD_RESET
+}
+
+enum VehicleType {
+  BODA
+  BAJAJI
+  DALADALA
+  OTHER
+}
+
+enum VehicleStatus {
+  ACTIVE
+  MAINTENANCE
+  INACTIVE
+}
+
+enum AgreementFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum CrewRole {
+  DRIVER
+  CONDUCTOR
+}
+
+enum ObligationStatus {
+  PENDING
+  PAID
+  PARTIAL
+  MISSED
+  REST_DAY
+  INACTIVE_GARAGE
+}
+
+enum PaymentMethod {
+  CASH
+  MOBILE_MONEY
+}
+
+enum ExpenseCategory {
+  FUEL
+  REPAIR
+  FINE
+  INSURANCE_LICENSE
+  OTHER
+}
+
+enum NotificationType {
+  CREW_RECEIPT
+  ADJUSTMENT_NOTICE
+  OWNER_REMINDER
+}
+
+enum NotificationStatus {
+  QUEUED
+  SENT
+  FAILED
+}
+
+model Owner {
+  id             String         @id @default(cuid())
+  name           String
+  phone          String         @unique // Normalized E.164: +255712345678
+  passwordHash   String?        // Argon2id hash; nullable only for safe legacy/recovery migration
+  sessionVersion Int            @default(0)
+  language       Locale         @default(sw)
+  smsEnabled     Boolean        @default(true)
+  pdpaConsentAt  DateTime
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  vehicles       Vehicle[]
+  people         Person[]
+  notifications  Notification[]
+}
+
+model PendingRegistration {
+  id            String   @id @default(cuid())
+  phone         String   @unique // Normalized E.164: +255...
+  name          String
+  passwordHash  String   // Argon2id hash (never plain-text)
+  language      Locale   @default(sw)
+  pdpaConsentAt DateTime
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([expiresAt])
+}
+
+model OtpCode {
+  id            String     @id @default(cuid())
+  phone         String
+  purpose       OtpPurpose
+  codeHash      String
+  attempts      Int        @default(0)
+  expiresAt     DateTime
+  consumedAt    DateTime?
+  invalidatedAt DateTime?
+  createdAt     DateTime   @default(now())
+
+  @@index([phone, createdAt])
+  @@index([phone, purpose, createdAt])
+  @@index([phone, purpose, expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  phone     String
+  otpCodeId String    @unique
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([phone, expiresAt])
+}
+
+model AuthRateLimitEvent {
+  id        String   @id @default(cuid())
+  bucket    String
+  createdAt DateTime @default(now())
+
+  @@index([bucket, createdAt])
+}
+
+model Vehicle {
+  id                    String            @id @default(cuid())
+  ownerId               String
+  owner                 Owner             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  type                  VehicleType
+  plateNumber           String            // Normalized uppercase e.g. "MC 482 DKM"
+  nickname              String?           // e.g. "Bajaji ya Kariakoo"
+  status                VehicleStatus     @default(ACTIVE)
+  openingArrearsBalance Int               @default(0)
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  agreements            Agreement[]
+  assignments           Assignment[]
+  obligations           DailyObligation[]
+  payments              Payment[]
+  expenses              Expense[]
+
+  @@unique([ownerId, plateNumber])
+  @@index([ownerId, status])
+}
+
+model Agreement {
+  id            String             @id @default(cuid())
+  vehicleId     String
+  vehicle       Vehicle            @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  agreedAmount  Int
+  frequency     AgreementFrequency @default(DAILY)
+  restDays      Int[]
+  dueDayOfWeek  Int?
+  dueDayOfMonth Int?
+  effectiveFrom DateTime           @db.Date
+  effectiveTo   DateTime?          @db.Date
+  notes         String?
+  createdAt     DateTime           @default(now())
+
+  @@index([vehicleId, effectiveFrom, effectiveTo])
+}
+
+model Person {
+  id                 String         @id @default(cuid())
+  ownerId            String
+  owner              Owner          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name               String
+  phone              String
+  nationalId         String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  assignments        Assignment[]
+  paymentsHandedOver Payment[]      @relation("HandedOverBy")
+  notifications      Notification[]
+
+  @@unique([ownerId, phone])
+}
+
+model Assignment {
+  id        String    @id @default(cuid())
+  vehicleId String
+  vehicle   Vehicle   @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  personId  String
+  person    Person    @relation(fields: [personId], references: [id], onDelete: Restrict)
+  role      CrewRole
+  startDate DateTime  @db.Date
+  endDate   DateTime? @db.Date
+  endedAt   DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([vehicleId, role, endDate])
+  @@index([vehicleId, startDate, endDate])
+}
+
+model DailyObligation {
+  id             String           @id @default(cuid())
+  vehicleId      String
+  vehicle        Vehicle          @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  date           DateTime         @db.Date
+  expectedAmount Int
+  status         ObligationStatus @default(PENDING)
+  markedMissedAt DateTime?
+  note           String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  payments       Payment[]
+
+  @@unique([vehicleId, date])
+  @@index([vehicleId, status, date])
+}
+
+model Payment {
+  id             String          @id @default(cuid())
+  obligationId   String
+  obligation     DailyObligation @relation(fields: [obligationId], references: [id], onDelete: Restrict)
+  vehicleId      String
+  vehicle        Vehicle         @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  date           DateTime        @db.Date
+  paidAmount     Int
+  method         PaymentMethod   @default(CASH)
+  handedOverById String?
+  handedOverBy   Person?         @relation("HandedOverBy", fields: [handedOverById], references: [id])
+  note           String?
+  idempotencyKey String          @unique
+  createdById    String
+  createdAt      DateTime        @default(now())
+
+  adjustments    Adjustment[]
+  notifications  Notification[]
+
+  @@index([vehicleId, date])
+}
+
+model Adjustment {
+  id          String   @id @default(cuid())
+  paymentId   String
+  payment     Payment  @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  deltaAmount Int
+  reason      String
+  notifyCrew  Boolean  @default(false)
+  createdById String
+  createdAt   DateTime @default(now())
+
+  @@index([paymentId])
+}
+
+model Expense {
+  id        String          @id @default(cuid())
+  vehicleId String
+  vehicle   Vehicle         @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  category  ExpenseCategory
+  amount    Int
+  date      DateTime        @db.Date
+  note      String?
+  createdAt DateTime        @default(now())
+
+  @@index([vehicleId, date])
+}
+
+model Notification {
+  id             String             @id @default(cuid())
+  type           NotificationType   @default(CREW_RECEIPT)
+  ownerId        String?
+  owner          Owner?             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  personId       String?
+  person         Person?            @relation(fields: [personId], references: [id], onDelete: Cascade)
+  paymentId      String?
+  payment        Payment?           @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+  recipientPhone String
+  message        String
+  idempotencyKey String             @unique
+  status         NotificationStatus @default(QUEUED)
+  providerRef    String?
+  attempts       Int                @default(0)
+  lastError      String?
+  sentAt         DateTime?
+  createdAt      DateTime           @default(now())
+
+  @@index([status, createdAt])
+}

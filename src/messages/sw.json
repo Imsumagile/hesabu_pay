@@ -1,0 +1,324 @@
+{
+  "brand": {
+    "name": "Hesabu Pay",
+    "tagline": "Miundombinu ya Hesabu za Vyombo vya Moto • Tanzania"
+  },
+  "nav": {
+    "howItWorks": "Jinsi Inavyofanya Kazi",
+    "features": "Vipengele",
+    "pricing": "Bei",
+    "faq": "Maswali",
+    "login": "Ingia",
+    "startFree": "Anza Bure",
+    "menuOpen": "Fungua menyu",
+    "menuClose": "Funga menyu"
+  },
+  "hero": {
+    "eyebrow": "MIUNDOMBINU YA HESABU ZA VYOMBO VYA MOTO • TANZANIA",
+    "title": "Kila shilingi, kila chombo, kila siku — kwenye rekodi moja.",
+    "subtitle": "Fuatilia hesabu za kila siku, wiki, au mwezi kwa chombo chochote cha biashara—Boda Boda, Bajaji, Daladala na vingine—kwa makubaliano maalum kwa kila chombo. Ondoa migogoro ya daftari kwa risiti za SMS papo hapo kwa dereva na kondakta, ufuatiliaji wa madeni halisi, na faida halisi baada ya mafuta na gereji.",
+    "primaryCta": "Sajili Chombo Chako Bure",
+    "secondaryCta": "Angalia Mfano wa Mfumo"
+  },
+  "preview": {
+    "headerTitle": "Hesabu ya Leo — Mfano Hai",
+    "headerDate": "Alhamisi • Africa/Dar_es_Salaam",
+    "summaryExpected": "Inayotarajiwa",
+    "summaryCollected": "Imekusanywa",
+    "summaryArrears": "Deni Lililobaki",
+    "tapHint": "Bonyeza chombo au badilisha hali kuona risiti ya SMS papo hapo",
+    "status": {
+      "PAID": "IMELIPWA",
+      "PARTIAL": "NUSU",
+      "MISSED": "HAIJALIPWA"
+    },
+    "actions": {
+      "markPaid": "Imelipwa",
+      "markPartial": "Nusu",
+      "markMissed": "Haijalipwa"
+    },
+    "crewLabel": "Wahudumu",
+    "smsHeader": "RISITI YA SMS KWA WAHUDUMU (PAPO HAPO)",
+    "smsRecipientsLabel": "Imetumwa kwa",
+    "smsNoteMissed": "Hakuna SMS ya malipo iliyotumwa — siku imewekwa kwenye rekodi ya madeni."
+  },
+  "proof": {
+    "m1Value": "100%",
+    "m1Label": "Rekodi zisizofutika",
+    "m1Desc": "Kila malipo huhifadhiwa milele; marekebisho huwekwa na sababu ya ukaguzi.",
+    "m2Value": "< 2 Dakika",
+    "m2Label": "Kufunga hesabu ya siku",
+    "m2Desc": "Bonyeza mara moja kuthibitisha malipo kamili, nusu, au kama haijalipwa.",
+    "m3Value": "SMS Papo Hapo",
+    "m3Label": "Uthibitisho kwa dereva na kondakta",
+    "m3Desc": "Inafanya kazi hata kwenye simu za kitochi bila intaneti kwa wahudumu."
+  },
+  "features": {
+    "eyebrow": "UWEZO WA MFUMO",
+    "title": "Imeundwa kwa uhalisia wa usafiri Tanzania.",
+    "subtitle": "Kuanzia daftari la karatasi hadi mfumo madhubuti wa kifedha unaoelewa makubaliano ya kila chombo.",
+    "cards": [
+      {
+        "num": "01",
+        "title": "Hesabu ya Kila Siku",
+        "desc": "Ingiza Imelipwa, Nusu, au Haijalipwa kwa mguso mmoja kwa kila chombo huku madeni ya nyuma yakijikusanya na kupungua kiotomatiki dereva akilipa ziada."
+      },
+      {
+        "num": "02",
+        "title": "Risiti za SMS",
+        "desc": "Ujumbe mfupi wa uthibitisho kwa Kiswahili hutumwa papo hapo kwa dereva (na kondakta kwa Daladala) baada ya kila malipo kuingizwa."
+      },
+      {
+        "num": "03",
+        "title": "Matumizi na Faida Halisi",
+        "desc": "Rekodi mafuta, matengenezo ya gereji, na faini kwa kila chombo kando na hesabu ya dereva ili uone faida halisi ya mwezi."
+      },
+      {
+        "num": "04",
+        "title": "Makubaliano Binafsi",
+        "desc": "Weka kiasi chochote cha hesabu, ratiba (kila siku, wiki, au mwezi), siku za mapumziko, na historia ya madereva kwa kila chombo."
+      }
+    ]
+  },
+  "workflow": {
+    "eyebrow": "MFUMO WA UTENDAJI",
+    "title": "Hatua nne za kuendesha kundi lako kwa uwazi.",
+    "subtitle": "Hakuna tena kubahatisha nani amelipa, deni limefika wapi, au gereji imekula kiasi gani.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Makubaliano",
+        "desc": "Weka kiasi cha hesabu, ratiba (siku/wiki/mwezi) na siku za mapumziko kwa kila chombo."
+      },
+      {
+        "step": "02",
+        "title": "Makusanyo",
+        "desc": "Rekodi malipo ya taslimu au simu ndani ya sekunde chache hata kwa mtandao wa 3G."
+      },
+      {
+        "step": "03",
+        "title": "Uthibitisho",
+        "desc": "Mfumo hutuma risiti ya SMS moja kwa moja kwa dereva na kondakta kuondoa mabishano."
+      },
+      {
+        "step": "04",
+        "title": "Faida & Madeni",
+        "desc": "Angalia madeni yote ya zamani, gharama za gereji, na faida halisi kwenye ripoti moja."
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "BEI WAZI",
+    "title": "Anza bure leo, panua kadri vyombo vinavyoongezeka.",
+    "subtitle": "Hakuna gharama zilizofichwa. Jaribu mfumo na vyombo vyako vya kwanza bure.",
+    "starter": {
+      "badge": "KWA WANAOANZA",
+      "name": "Mpango wa Kuanza",
+      "price": "Bure",
+      "period": "Milele hadi vyombo 2",
+      "desc": "Bora kwa mmiliki anayeanza kupanga hesabu za boda au bajaji bila daftari.",
+      "cta": "Anza Bure Sasa",
+      "features": [
+        "Hadi vyombo 2 (Boda, Bajaji, au Daladala)",
+        "Rekodi zisizo na kikomo za hesabu ya kila siku",
+        "Ufuatiliaji wa madeni na malipo ya nusu",
+        "Rekodi za matumizi (mafuta, gereji, faini)",
+        "Risiti 100 za SMS kwa mwezi"
+      ]
+    },
+    "fleet": {
+      "badge": "ULIOPENDEKEZWA",
+      "name": "Mpango wa Tajiri",
+      "price": "TZS 5,000",
+      "period": "/ chombo / mwezi",
+      "desc": "Kwa wamiliki wenye vyombo vingi wanaotaka udhibiti kamili na ripoti za kitaalamu.",
+      "cta": "Anza na Mpango wa Tajiri",
+      "features": [
+        "Vyombo visivyo na kikomo",
+        "Risiti za SMS zisizo na kikomo kwa wahudumu",
+        "Uhamishaji wa ripoti za PDF na CSV",
+        "Historia kamili ya madereva na makondakta",
+        "Ukumbusho wa SMS saa 2:00 asubuhi kwa siku zisizorekodiwa"
+      ]
+    }
+  },
+  "faq": {
+    "eyebrow": "MASWALI YANAYOULIZWA MARA KWA MARA",
+    "title": "Majibu ya haraka kwa wamiliki wa vyombo.",
+    "items": [
+      {
+        "q": "Je, naweza kuweka kiwango tofauti cha hesabu kwa kila chombo?",
+        "a": "Ndiyo. Hesabu Pay haipangi bei moja kwa vyombo vyote. Kila chombo kina makubaliano yake—unaweza kuweka kiasi chochote (mfano TZS 12,000 kwa Boda, TZS 30,000 kwa Bajaji, au TZS 95,000 kwa Daladala) na kuchagua kama hesabu ni ya kila siku, kila wiki, au kila mwezi. Ukibadilisha bei baadaye, rekodi za zamani hazibadiliki."
+      },
+      {
+        "q": "Je, dereva wangu anahitaji smartphone kutumia Hesabu Pay?",
+        "a": "Hapana! Mmiliki pekee ndiye anayetumia programu hii kwenye simu au kompyuta. Dereva na kondakta wako hupokea risiti ya SMS ya kawaida kwa Kiswahili kwenye simu yoyote—hata simu ya kitochi—kila unapoingiza malipo."
+      },
+      {
+        "q": "Siku za mapumziko (rest days) zinafanyaje kazi?",
+        "a": "Kwenye makubaliano ya kila chombo, unachagua siku ambazo chombo hakifanyi kazi (mfano Jumapili). Kwenye siku hizo, mfumo unaweka matarajio ya TZS 0 (REST_DAY) na chombo hakitaongezewa deni lolote."
+      },
+      {
+        "q": "Nifanyeje chombo kikienda gereji au kikiwa hakifanyi kazi?",
+        "a": "Badilisha hali ya chombo kuwa 'Matengenezo (Gereji)' au 'Hakifanyi Kazi'. Mara moja, siku hiyo na siku zote chombo kikiwa gereji zitakuwa na hesabu ya TZS 0 (INACTIVE_GARAGE) bila kuongeza deni kwa dereva, huku ukirekodi gharama za gereji kwenye sehemu ya Matumizi."
+      },
+      {
+        "q": "Takwimu zangu na namba za wahudumu ziko salama kiasi gani?",
+        "a": "Data zako zote zimehifadhiwa kwa usimbaji fiche (encryption), nenosiri lako limelindwa kwa Argon2id, na mfumo unazingatia Sheria ya Ulinzi wa Taarifa Binafsi ya Tanzania (PDPA)."
+      }
+    ]
+  },
+  "footer": {
+    "description": "Miundombinu ya kisasa ya kufuatilia hesabu, madeni, na faida halisi kwa wamiliki wa vyombo vya biashara nchini Tanzania.",
+    "location": "Dar es Salaam, Tanzania • EAT (UTC+3)",
+    "pdpaTitle": "Ulinzi wa Taarifa (PDPA)",
+    "pdpaText": "Hesabu Pay inafuata kikamilifu Sheria ya Ulinzi wa Taarifa Binafsi ya Tanzania (Personal Data Protection Act). Taarifa zako na za wahudumu wako haziuzwi wala kushirikiwa na mtu wa tatu.",
+    "linksTitle": "Viungo vya Haraka",
+    "accountTitle": "Akaunti",
+    "copyright": "© 2026 Hesabu Pay. Haki zote zimehifadhiwa."
+  },
+  "auth": {
+    "securityFootnote": "Imelindwa kwa usimbaji wa Argon2id, kikao cha saa 1, na PDPA Tanzania.",
+    "password": {
+      "show": "Onyesha nenosiri",
+      "hide": "Ficha nenosiri"
+    },
+    "register": {
+      "badge": "AKAUNTI YA TAJIRI",
+      "title": "Fungua Akaunti ya Hesabu Pay",
+      "subtitle": "Sajili taarifa zako kisha thibitisha namba yako ya simu kwa OTP mara moja.",
+      "nameLabel": "Jina Kamili",
+      "namePlaceholder": "Mfano: Mzee Juma Bakari",
+      "phoneLabel": "Namba ya Simu ya Mkononi",
+      "phonePlaceholder": "0712 345 678 au +255712345678",
+      "phoneHint": "Inakubali 07..., 06..., 255..., au +255...",
+      "passwordLabel": "Nenosiri",
+      "passwordPlaceholder": "Angalau herufi au tarakimu 8",
+      "confirmPasswordLabel": "Rudia Nenosiri",
+      "confirmPasswordPlaceholder": "Andika nenosiri tena",
+      "languageLabel": "Lugha Unayopendelea",
+      "langSw": "Kiswahili (Chaguo-msingi)",
+      "langEn": "English (Kiingereza)",
+      "pdpaLabel": "Ninakubali ukusanyaji na uhifadhi salama wa taarifa zangu kulingana na Sheria ya Ulinzi wa Taarifa Binafsi ya Tanzania (PDPA).",
+      "submit": "Jisajili",
+      "submitting": "Inatuma OTP...",
+      "haveAccount": "Je, tayari una akaunti?",
+      "loginLink": "Ingia hapa"
+    },
+    "login": {
+      "badge": "KARIBU TENA",
+      "title": "Ingia kwenye Hesabu Pay",
+      "subtitle": "Tumia namba yako ya simu na nenosiri kuendelea kwenye daftari lako.",
+      "resetSuccess": "Nenosiri lako limebadilishwa kikamilifu. Tafadhali ingia kwa nenosiri jipya.",
+      "sessionExpired": "Kikao chako cha saa 1 kimeisha. Tafadhali ingia tena.",
+      "phoneLabel": "Namba ya Simu ya Mkononi",
+      "phonePlaceholder": "0712 345 678",
+      "passwordLabel": "Nenosiri",
+      "passwordPlaceholder": "Weka nenosiri lako",
+      "forgotLink": "Umesahau nenosiri?",
+      "submit": "Ingia",
+      "submitting": "Inaingia...",
+      "noAccount": "Je, bado huna akaunti?",
+      "registerLink": "Jisajili sasa"
+    },
+    "verifyOtp": {
+      "badgeRegister": "UTHIBITISHO WA USAJILI",
+      "badgeRecovery": "UREJESHAJI WA NENOSIRI",
+      "titleRegister": "Thibitisha Namba Yako ya Simu",
+      "titleRecovery": "Weka Namba ya Uthibitisho (OTP)",
+      "subtitle": "Tumetuma namba ya herufi na tarakimu 6 kwenye",
+      "codeLabel": "Namba ya OTP (Herufi/Namba 6)",
+      "codePlaceholder": "A7K2M9",
+      "validityLabel": "Muda uliobaki:",
+      "expiredBadge": "Muda wa OTP umeisha",
+      "submit": "Thibitisha Namba",
+      "submitting": "Inathibitisha...",
+      "resend": "Tuma Tena OTP",
+      "resendIn": "Tuma tena baada ya sekunde {seconds}",
+      "resending": "Inatuma...",
+      "resentSuccess": "OTP mpya imetumwa kikamilifu.",
+      "devBoxTitle": "OTP YA MAJARIBIO (DEV MODE PEKEE)",
+      "devBoxDesc": "Inaonekana wakati NODE_ENV=development na OTP_DEV_DISPLAY=true.",
+      "copyBtn": "Nakili",
+      "copiedBtn": "Imenakiliwa",
+      "backToRegister": "Rudi kwenye Usajili",
+      "backToLogin": "Rudi kwenye Kuingia"
+    },
+    "forgot": {
+      "badge": "UREJESHAJI WA AKAUNTI",
+      "title": "Umesahau Nenosiri?",
+      "subtitle": "Weka namba yako ya simu uliyosajili kupokea namba ya uthibitisho ya OTP.",
+      "phoneLabel": "Namba ya Simu Iliyosajiliwa",
+      "phonePlaceholder": "0712 345 678",
+      "submit": "Omba Namba ya OTP",
+      "submitting": "Inatuma ombi...",
+      "privacyNote": "Kwa usalama wa akaunti, kama namba hii imesajiliwa utapokea ujumbe wa OTP ndani ya sekunde chache.",
+      "backToLogin": "Rudi kwenye Kuingia"
+    },
+    "reset": {
+      "badge": "NENOSIRI JIPYA",
+      "title": "Weka Nenosiri Jipya",
+      "subtitle": "Chagua nenosiri imara lenye angalau herufi au tarakimu 8. Vikao vyote vya zamani vitafungwa.",
+      "passwordLabel": "Nenosiri Jipya",
+      "passwordPlaceholder": "Angalau herufi au tarakimu 8",
+      "confirmPasswordLabel": "Thibitisha Nenosiri Jipya",
+      "confirmPasswordPlaceholder": "Rudia nenosiri jipya",
+      "submit": "Badilisha Nenosiri",
+      "submitting": "Inahifadhi...",
+      "backToLogin": "Rudi kwenye Kuingia"
+    },
+    "errors": {
+      "NAME_REQUIRED": "Tafadhali weka jina lako kamili (angalau herufi 2).",
+      "NAME_TOO_LONG": "Jina ni refu mno.",
+      "PHONE_REQUIRED": "Tafadhali weka namba yako ya simu.",
+      "INVALID_TZ_PHONE": "Weka namba sahihi ya simu ya Tanzania (mfano 0712345678 au +255712345678).",
+      "PASSWORD_REQUIRED": "Tafadhali weka nenosiri lako.",
+      "PASSWORD_TOO_SHORT": "Nenosiri lazima liwe na angalau herufi au tarakimu 8.",
+      "PASSWORD_TOO_LONG": "Nenosiri ni refu mno.",
+      "CONFIRM_PASSWORD_REQUIRED": "Tafadhali thibitisha nenosiri lako.",
+      "PASSWORDS_DO_NOT_MATCH": "Nenosiri na uthibitisho wake havifanani.",
+      "PDPA_CONSENT_REQUIRED": "Lazima ukubali masharti ya ulinzi wa taarifa (PDPA) ili kujisajili.",
+      "INVALID_OTP_FORMAT": "Weka namba kamili ya OTP yenye herufi au tarakimu 6.",
+      "PHONE_ALREADY_REGISTERED": "Namba hii ya simu tayari imesajiliwa. Tafadhali ingia au rejesha nenosiri.",
+      "OTP_RATE_LIMITED": "Umeomba OTP mara nyingi mno. Subiri dakika chache kabla ya kujaribu tena.",
+      "LOGIN_RATE_LIMITED": "Majaribio mengi ya kuingia yameshindikana. Tafadhali jaribu tena baada ya dakika 15.",
+      "INVALID_CREDENTIALS": "Namba ya simu au nenosiri si sahihi.",
+      "NO_PENDING_REGISTRATION": "Muda wa usajili wa awali umeisha. Tafadhali jaza tena fomu ya usajili.",
+      "INVALID_OTP_CODE": "Namba ya OTP uliyoweka si sahihi. Majaribio yaliyobaki: {remaining}.",
+      "OTP_EXPIRED": "Muda wa OTP hii umeisha (dakika 10). Tafadhali omba OTP mpya.",
+      "OTP_MAX_ATTEMPTS_EXCEEDED": "Umefikisha kikomo cha majaribio 5 kwa OTP hii. Tafadhali omba OTP mpya.",
+      "INVALID_OR_EXPIRED_OTP": "OTP si sahihi au muda wake umeisha. Tafadhali omba OTP mpya.",
+      "RESET_SESSION_INVALID_OR_EXPIRED": "Ruhusa ya kubadilisha nenosiri imeisha muda wake. Tafadhali anza upya.",
+      "SMS_DELIVERY_FAILED": "Imeshindwa kutuma SMS kwa sasa. Tafadhali jaribu tena.",
+      "CSRF_ORIGIN_MISMATCH": "Ombi limekataliwa kwa sababu za kiusalama.",
+      "GENERIC_ERROR": "Kuna hitilafu imetokea. Tafadhali jaribu tena."
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "overview": "Muhtasari",
+      "daily": "Hesabu ya Leo",
+      "vehicles": "Vyombo",
+      "arrears": "Madeni",
+      "expenses": "Matumizi",
+      "reports": "Ripoti",
+      "settings": "Mipangilio",
+      "logout": "Ondoka",
+      "loggingOut": "Inaondoka..."
+    },
+    "home": {
+      "welcomeEyebrow": "KITUO CHA UDHIBITI WA TAJIRI",
+      "welcomeTitle": "Karibu, {name}",
+      "welcomeSubtitle": "Akaunti yako imethibitishwa na kulindwa. Kila chombo, makubaliano, na malipo yako yametengwa mahususi kwa akaunti yako.",
+      "kpiExpected": "Inayotarajiwa Leo",
+      "kpiCollected": "Imekusanywa Leo",
+      "kpiPending": "Vyombo Vinavyosubiri",
+      "kpiArrears": "Madeni ya Nyuma",
+      "accountCardTitle": "Hali ya Usalama wa Akaunti",
+      "verifiedPhone": "Simu Iliyothibitishwa",
+      "sessionRule": "Kikao kinadumu kwa saa 1 (JWT iliyosimbwa)",
+      "nextMilestoneBadge": "HATUA INAYOFUATA: VYOMBO & MAKUBALIANO",
+      "nextMilestoneDesc": "Usimamizi wa kundi la vyombo (Boda, Bajaji, Daladala), makubaliano ya hesabu na wahudumu utaunganishwa kwenye Hatua ya 3."
+    }
+  }
+}

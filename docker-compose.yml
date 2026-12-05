@@ -1,0 +1,57 @@
+# ==============================================================================
+# Hesabu Pay — Local PostgreSQL 16 Development Database
+# ==============================================================================
+# Docker Compose runs PostgreSQL 16 inside an isolated container so you don't
+# have to install or configure PostgreSQL directly on Windows.
+#
+# Common commands:
+#   docker compose up -d      -> Start PostgreSQL in the background (-d = detached)
+#   docker compose ps         -> Check container status & health
+#   docker compose logs -f db -> Stream live database logs (Ctrl+C to stop viewing)
+#   docker compose down       -> Stop & remove the container (keeps your saved data!)
+#   docker compose down -v    -> Stop & DELETE the database volume (fresh reset)
+# ==============================================================================
+
+services:
+  # Service name ("db"). Other containers or scripts can refer to this service.
+  db:
+    # Official lightweight PostgreSQL 16 image built on Alpine Linux (~90 MB vs ~400 MB)
+    image: postgres:16-alpine
+
+    # Friendly container name shown in `docker ps` and Docker Desktop
+    container_name: hesabupay-postgres
+
+    # Automatically restart the database if it crashes or after a reboot
+    restart: unless-stopped
+
+    # Environment variables read by the official postgres image on first startup
+    # to create your database user, password, and default database.
+    environment:
+      POSTGRES_USER: hesabupay
+      POSTGRES_PASSWORD: hesabupay_dev
+      POSTGRES_DB: hesabupay
+      # Keep database timestamps aligned with Tanzania (UTC+3)
+      TZ: Africa/Dar_es_Salaam
+
+    # Port mapping: "<HOST_PORT>:<CONTAINER_PORT>"
+    # Exposes PostgreSQL's port 5432 inside the container on localhost:5432 on Windows,
+    # matching DATABASE_URL in .env.example.
+    ports:
+      - "5432:5432"
+
+    # Named volume: persists PostgreSQL data files outside the container lifecycle.
+    # Even if you run `docker compose down`, your vehicles & payments stay safe here.
+    volumes:
+      - hesabu_pay_pgdata:/var/lib/postgresql/data
+
+    # Healthcheck: Docker periodically runs `pg_isready` inside the container so
+    # you know when Postgres is actually ready to accept Prisma migrations.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hesabupay -d hesabupay"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+# Declare the named volume managed by Docker Engine
+volumes:
+  hesabu_pay_pgdata:
