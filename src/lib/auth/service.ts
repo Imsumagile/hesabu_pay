@@ -26,6 +26,7 @@ import { hashPassword, verifyPassword } from "./password";
 
 export type AuthErrorCode =
   | "PHONE_ALREADY_REGISTERED"
+  | "PHONE_NOT_REGISTERED"
   | "OTP_RATE_LIMITED"
   | "LOGIN_RATE_LIMITED"
   | "INVALID_CREDENTIALS"
@@ -35,7 +36,8 @@ export type AuthErrorCode =
   | "OTP_MAX_ATTEMPTS_EXCEEDED"
   | "INVALID_OR_EXPIRED_OTP"
   | "RESET_SESSION_INVALID_OR_EXPIRED"
-  | "SMS_DELIVERY_FAILED";
+  | "SMS_DELIVERY_FAILED"
+  | "ACCOUNT_SUSPENDED";
 
 export type AuthResult<T> =
   | { ok: true; data: T }
@@ -232,7 +234,7 @@ export async function initiateRegistration(params: {
         createdAt: now,
       },
     });
-  });
+  }, { maxWait: 10000, timeout: 20000 });
 
   const smsProvider = getSmsProvider();
   const smsResult = await smsProvider.sendSms({
@@ -349,7 +351,7 @@ export async function requestOtpForFlow(params: {
           createdAt: now,
         },
       });
-    });
+    }, { maxWait: 10000, timeout: 20000 });
 
     const smsResult = await getSmsProvider().sendSms({
       to: params.phone,
@@ -383,16 +385,14 @@ export async function requestOtpForFlow(params: {
     };
   }
 
-  // PASSWORD_RESET flow — prevent account enumeration
+  // PASSWORD_RESET flow — reject unregistered phone numbers with 404
   const owner = await db.owner.findUnique({
     where: { phone: params.phone },
     select: { id: true, language: true },
   });
 
-  const otpExpiresAt = new Date(now.getTime() + OTP_EXPIRY_MS);
-
   if (!owner) {
-    // Record rate-limit event and return identical generic success response
+    // Still count toward per-phone rate limit to prevent bulk scraping abuse
     await db.authRateLimitEvent.create({
       data: {
         bucket: `otp_req:${params.phone}`,
@@ -401,16 +401,13 @@ export async function requestOtpForFlow(params: {
     });
 
     return {
-      ok: true,
-      data: {
-        phone: params.phone,
-        maskedPhone: maskTzPhone(params.phone),
-        purpose: "PASSWORD_RESET",
-        locale: params.locale,
-        expiresAtMs: otpExpiresAt.getTime(),
-      },
+      ok: false,
+      code: "PHONE_NOT_REGISTERED",
+      status: 404,
     };
   }
+
+  const otpExpiresAt = new Date(now.getTime() + OTP_EXPIRY_MS);
 
   const rawOtp = generateOtpCode();
   const codeHash = hashOtpCode({
@@ -445,7 +442,7 @@ export async function requestOtpForFlow(params: {
         createdAt: now,
       },
     });
-  });
+  }, { maxWait: 10000, timeout: 20000 });
 
   const smsLocale = owner.language ?? params.locale;
   const smsResult = await getSmsProvider().sendSms({
@@ -651,7 +648,7 @@ export async function verifyOtpForFlow(params: {
         });
 
         return owner;
-      });
+      }, { maxWait: 10000, timeout: 20000 });
 
       const session = await createSessionJwt({
         ownerId: createdOwner.id,
@@ -726,7 +723,7 @@ export async function verifyOtpForFlow(params: {
           expiresAt: resetExpiresAt,
         },
       });
-    });
+    }, { maxWait: 10000, timeout: 20000 });
 
     return {
       ok: true,
@@ -788,6 +785,7 @@ export async function authenticateWithPassword(params: {
       passwordHash: true,
       language: true,
       sessionVersion: true,
+      status: true,
     },
   });
 
@@ -811,10 +809,24 @@ export async function authenticateWithPassword(params: {
     };
   }
 
-  // Clear phone-specific failed login history upon valid login
-  await db.authRateLimitEvent.deleteMany({
-    where: { bucket: `login_phone:${params.phone}` },
-  });
+  if (owner.status === "SUSPENDED") {
+    return {
+      ok: false,
+      code: "ACCOUNT_SUSPENDED",
+      status: 403,
+    };
+  }
+
+  // Clear phone-specific failed login history upon valid login & record timestamps
+  await Promise.all([
+    db.authRateLimitEvent.deleteMany({
+      where: { bucket: `login_phone:${params.phone}` },
+    }),
+    db.owner.update({
+      where: { id: owner.id },
+      data: { lastLoginAt: now, lastActivityAt: now },
+    }),
+  ]);
 
   const session = await createSessionJwt({
     ownerId: owner.id,
@@ -908,7 +920,7 @@ export async function resetPasswordWithToken(params: {
       });
 
       return tokenRecord.phone;
-    });
+    }, { maxWait: 10000, timeout: 20000 });
 
     return {
       ok: true,

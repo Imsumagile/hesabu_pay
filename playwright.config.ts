@@ -13,6 +13,9 @@ export default defineConfig({
   retries: 0,
   workers: 1,
   timeout: 90_000,
+  expect: {
+    timeout: 15_000,
+  },
   use: {
     baseURL: "http://127.0.0.1:3129",
     permissions: ["clipboard-read", "clipboard-write"],

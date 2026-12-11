@@ -33,10 +33,11 @@ export async function validateSessionTokenWithDb(
       language: true,
       smsEnabled: true,
       sessionVersion: true,
+      status: true,
     },
   });
 
-  if (!owner) return null;
+  if (!owner || owner.status === "SUSPENDED") return null;
 
   // Enforce sessionVersion check (invalidates old tokens after password reset)
   if (owner.sessionVersion !== jwtPayload.sessionVersion) {

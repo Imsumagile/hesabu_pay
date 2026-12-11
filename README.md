@@ -111,7 +111,7 @@ All state-changing `POST` endpoints validate `Origin`/`Host` CSRF headers, enfor
 | Endpoint | Method | Payload | Success (`200`) | Error Codes |
 |---|---|---|---|---|
 | `/api/v1/auth/register` | `POST` | `{ name, phone, password, confirmPassword, language, pdpaConsent }` | Sets `hesabu_otp_ctx` cookie; returns `{ ok: true, flow: "register", maskedPhone, expiresAtMs, redirectTo }` | `400 VALIDATION_ERROR`, `409 PHONE_ALREADY_REGISTERED`, `429 OTP_RATE_LIMITED` |
-| `/api/v1/auth/request-otp` | `POST` | `{ flow: "register" \| "recovery", phone?, locale? }` | Rotates OTP & updates `hesabu_otp_ctx` cookie; generic response on recovery to prevent enumeration | `400 NO_PENDING_REGISTRATION`, `429 OTP_RATE_LIMITED` |
+| `/api/v1/auth/request-otp` | `POST` | `{ flow: "register" \| "recovery", phone?, locale? }` | Rotates OTP & updates `hesabu_otp_ctx` cookie | `400 NO_PENDING_REGISTRATION`, `404 PHONE_NOT_REGISTERED`, `429 OTP_RATE_LIMITED` |
 | `/api/v1/auth/verify-otp` | `POST` | `{ code, flow?, phone? }` | `register`: creates `Owner` transactionally & sets 1h `hesabu_session` cookie. `recovery`: sets single-use `hesabu_pw_reset` cookie | `400 INVALID_OTP_CODE` (`remainingAttempts`), `400 OTP_EXPIRED`, `429 OTP_MAX_ATTEMPTS_EXCEEDED` |
 | `/api/v1/auth/login` | `POST` | `{ phone, password }` | Verifies `Argon2id` hash without OTP; sets 1h `hesabu_session` cookie (`Max-Age=3600`) | `401 INVALID_CREDENTIALS`, `429 LOGIN_RATE_LIMITED` |
 | `/api/v1/auth/reset-password` | `POST` | `{ password, confirmPassword }` (requires `hesabu_pw_reset` cookie) | Updates `passwordHash`, increments `Owner.sessionVersion` (revoking old sessions), clears auth cookies | `400 VALIDATION_ERROR`, `401 RESET_SESSION_INVALID_OR_EXPIRED` |

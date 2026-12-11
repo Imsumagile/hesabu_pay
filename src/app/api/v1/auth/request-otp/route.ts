@@ -61,10 +61,18 @@ export async function POST(request: NextRequest) {
   });
 
   if (!result.ok) {
+    const message =
+      result.code === "PHONE_NOT_REGISTERED"
+        ? resolvedLocale === "en"
+          ? "Mobile number not found. Please register."
+          : "Namba ya simu haijapatikana. Tafadhali jisajili."
+        : undefined;
+
     return jsonNoStore(
       {
         ok: false,
         code: result.code,
+        ...(message ? { message } : {}),
         ...(result.retryAfterSeconds
           ? { retryAfterSeconds: result.retryAfterSeconds }
           : {}),

@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { SwRegister } from "@/components/pwa/sw-register";
 import "../globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -50,6 +51,7 @@ export default async function LocaleLayout({
     >
       <body className="min-h-screen bg-[#FAFAFA] text-[#0B0F19] font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
+          <SwRegister />
           {children}
         </NextIntlClientProvider>
       </body>

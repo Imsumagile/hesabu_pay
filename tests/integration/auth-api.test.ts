@@ -369,7 +369,24 @@ describe("Auth API & Database Integration Suite", () => {
     expect(sessOk.status).toBe(200);
     expect((await sessOk.json()).authenticated).toBe(true);
 
-    // Forgot password recovery flow
+    // Forgot password recovery on an UNREGISTERED phone returns 404 PHONE_NOT_REGISTERED
+    const unregRecReq = await requestOtpPost(
+      makePostRequest("/api/v1/auth/request-otp", {
+        phone: "0710000004",
+        flow: "recovery",
+        locale: "en",
+      })
+    );
+    expect(unregRecReq.status).toBe(404);
+    const unregRecJson = await unregRecReq.json();
+    expect(unregRecJson.ok).toBe(false);
+    expect(unregRecJson.code).toBe("PHONE_NOT_REGISTERED");
+    expect(unregRecJson.message).toContain("not found");
+    expect(
+      extractCookieValue(unregRecReq, OTP_CHALLENGE_COOKIE_NAME)
+    ).toBeNull();
+
+    // Forgot password recovery flow for registered phone
     const recReq = await requestOtpPost(
       makePostRequest("/api/v1/auth/request-otp", {
         phone: "0710000003",

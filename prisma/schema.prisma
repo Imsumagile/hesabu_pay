@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 enum Locale {
@@ -75,21 +76,50 @@ enum NotificationStatus {
   FAILED
 }
 
-model Owner {
-  id             String         @id @default(cuid())
-  name           String
-  phone          String         @unique // Normalized E.164: +255712345678
-  passwordHash   String?        // Argon2id hash; nullable only for safe legacy/recovery migration
-  sessionVersion Int            @default(0)
-  language       Locale         @default(sw)
-  smsEnabled     Boolean        @default(true)
-  pdpaConsentAt  DateTime
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
+enum OwnerStatus {
+  ACTIVE
+  SUSPENDED
+}
 
-  vehicles       Vehicle[]
-  people         Person[]
-  notifications  Notification[]
+enum AdminRole {
+  SUPER_ADMIN
+  SUPPORT_ADMIN
+  OPERATIONS_ADMIN
+  FINANCE_ADMIN
+  READ_ONLY_ADMIN
+}
+
+enum JobStatus {
+  RUNNING
+  SUCCESS
+  FAILED
+}
+
+model Owner {
+  id                 String         @id @default(cuid())
+  name               String
+  phone              String         @unique // Normalized E.164: +255712345678
+  passwordHash       String?        // Argon2id hash; nullable only for safe legacy/recovery migration
+  sessionVersion     Int            @default(0)
+  status             OwnerStatus    @default(ACTIVE)
+  suspendedAt        DateTime?
+  suspendedReason    String?
+  suspendedByAdminId String?
+  lastLoginAt        DateTime?
+  lastActivityAt     DateTime?
+  language           Locale         @default(sw)
+  smsEnabled         Boolean        @default(true)
+  pdpaConsentAt      DateTime
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  vehicles           Vehicle[]
+  people             Person[]
+  notifications      Notification[]
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([lastActivityAt])
 }
 
 model PendingRegistration {
@@ -162,6 +192,7 @@ model Vehicle {
 
   @@unique([ownerId, plateNumber])
   @@index([ownerId, status])
+  @@index([createdAt])
 }
 
 model Agreement {
@@ -230,6 +261,7 @@ model DailyObligation {
 
   @@unique([vehicleId, date])
   @@index([vehicleId, status, date])
+  @@index([status, date])
 }
 
 model Payment {
@@ -252,6 +284,7 @@ model Payment {
   notifications  Notification[]
 
   @@index([vehicleId, date])
+  @@index([createdAt])
 }
 
 model Adjustment {
@@ -278,6 +311,7 @@ model Expense {
   createdAt DateTime        @default(now())
 
   @@index([vehicleId, date])
+  @@index([createdAt])
 }
 
 model Notification {
@@ -300,4 +334,57 @@ model Notification {
   createdAt      DateTime           @default(now())
 
   @@index([status, createdAt])
+}
+
+model AdminUser {
+  id             String          @id @default(cuid())
+  email          String          @unique
+  name           String
+  passwordHash   String
+  role           AdminRole       @default(SUPER_ADMIN)
+  isActive       Boolean         @default(true)
+  sessionVersion Int             @default(0)
+  mfaEnabled     Boolean         @default(false)
+  lastLoginAt    DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  auditLogs      AdminAuditLog[]
+
+  @@index([role, isActive])
+}
+
+model AdminAuditLog {
+  id             String     @id @default(cuid())
+  adminId        String?
+  admin          AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  adminEmail     String?
+  action         String
+  targetType     String
+  targetId       String?
+  outcome        String
+  reason         String?
+  previousStatus String?
+  newStatus      String?
+  metadata       Json?
+  createdAt      DateTime   @default(now())
+
+  @@index([createdAt])
+  @@index([action, createdAt])
+  @@index([adminId, createdAt])
+  @@index([targetType, targetId])
+}
+
+model JobExecution {
+  id           String    @id @default(cuid())
+  jobName      String
+  status       JobStatus
+  startedAt    DateTime  @default(now())
+  finishedAt   DateTime?
+  durationMs   Int?
+  summary      Json?
+  errorSummary String?
+
+  @@index([jobName, startedAt])
+  @@index([status, startedAt])
 }

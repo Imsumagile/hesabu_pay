@@ -88,7 +88,7 @@ In Tanzania, vehicle owners hand their vehicles over to operators/drivers (and c
   - `/register` — Full Name, Phone (`07...`, `06...`, `255...`, `+255...`), Password + Confirm Password (`Eye`/`EyeOff` toggles), Language (`sw`/`en`), PDPA consent checkbox.
   - `/verify-otp` — Masked phone, 6-char uppercase OTP input, live validity countdown, resend cooldown, and dev-only OTP banner.
   - `/login` — Phone + Password (`Eye`/`EyeOff` toggle), Forgot Password link, generic error handling & login rate-limiting.
-  - `/forgot-password` $\rightarrow$ `/verify-otp?flow=recovery` $\rightarrow$ `/reset-password` — Enumeration-safe OTP password reset that increments `Owner.sessionVersion`.
+  - `/forgot-password` $\rightarrow$ `/verify-otp?flow=recovery` $\rightarrow$ `/reset-password` — Rejects unregistered phone numbers with `404 PHONE_NOT_REGISTERED` (prompting registration), sends a 6-char OTP for registered numbers, and increments `Owner.sessionVersion` upon password reset.
 - **REST Endpoints (`/api/v1/auth/*`):**
   - `POST /api/v1/auth/register`
   - `POST /api/v1/auth/request-otp`
@@ -121,9 +121,9 @@ Includes `Owner` (`passwordHash`, `sessionVersion`, `pdpaConsentAt`), `PendingRe
 
 - [x] **Step 1 — Scaffold, Design System, Docker & Landing Page:** Next.js 15, TypeScript, Tailwind CSS, `shadcn/ui`, `next-intl` (`sw`/`en`), fonts (`Plus Jakarta Sans`, `JetBrains Mono`), `docker-compose.yml`, and Landing Page (`/`) with interactive ledger preview.
 - [x] **Step 2 — Database & Authentication (`v1.0`):** PostgreSQL + Prisma migrations, `+255...` phone normalization, `Argon2id` password auth, 6-char alphanumeric OTP registration & password recovery, `jose` 1-hour encrypted JWT sessions with `sessionVersion` invalidation, protected `/app` shell, Vitest unit/integration tests, and Playwright E2E tests.
-- [ ] **Step 3 — Fleet, Configurable Agreements & Crew:** Build `/app/vehicles` and `/app/vehicles/[id]` supporting vehicle status (`ACTIVE`/`MAINTENANCE`/`INACTIVE`), opening arrears balance, effective-dated hesabu agreements (`DAILY`, `WEEKLY`, `MONTHLY`), and single-active crew assignments with historical archival.
-- [ ] **Step 4 — Domain Ledger Engine & Daily Entry:** Implement `src/domain/ledger/*` with 100% Vitest unit test coverage and build `/app/daily`, `/app`, and `/app/arrears`.
-- [ ] **Step 5 — Expenses, Reports, SMS Outbox, 08:00 Reminder & PWA:** Build `/app/expenses`, `/app/reports` (CSV/PDF export), immediate + cron-retried `Notification` SMS outbox processor, 08:00 EAT consolidated owner reminder cron, `/app/settings`, PWA manifest/service worker, and full fleet E2E tests.
+- [x] **Step 3 — Fleet, Configurable Agreements & Crew:** Build `/app/vehicles` and `/app/vehicles/[id]` supporting vehicle status (`ACTIVE`/`MAINTENANCE`/`INACTIVE`), opening arrears balance, effective-dated hesabu agreements (`DAILY`, `WEEKLY`, `MONTHLY`), and single-active crew assignments with historical archival.
+- [x] **Step 4 — Domain Ledger Engine & Daily Entry:** Implement `src/domain/ledger/*` with 100% Vitest unit test coverage and build `/app/daily`, `/app`, and `/app/arrears`.
+- [x] **Step 5 — Expenses, Reports, SMS Outbox, 08:00 Reminder & PWA:** Build `/app/expenses`, `/app/reports` (CSV/PDF export), immediate + cron-retried `Notification` SMS outbox processor, 08:00 EAT consolidated owner reminder cron, `/app/settings`, PWA manifest/service worker, and full fleet E2E tests.
 
 ---
 

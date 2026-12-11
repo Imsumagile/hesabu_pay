@@ -17,6 +17,7 @@ export function ForgotPasswordForm() {
 
   const [hydrated, setHydrated] = useState(false);
   const [phone, setPhone] = useState("");
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -25,16 +26,21 @@ export function ForgotPasswordForm() {
   }, []);
 
   const translateError = (code: string): string => {
-    return t.has(`errors.${code}`) ? t(`errors.${code}`) : t("errors.GENERIC_ERROR");
+    return t.has(`errors.${code}`)
+      ? t(`errors.${code}`)
+      : t("errors.GENERIC_ERROR");
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setErrorCode(null);
     setErrorMessage(null);
 
     const parsedPhone = tzPhoneSchema.safeParse(phone);
     if (!parsedPhone.success) {
-      const firstIssue = parsedPhone.error.issues[0]?.message || "INVALID_TZ_PHONE";
+      const firstIssue =
+        parsedPhone.error.issues[0]?.message || "INVALID_TZ_PHONE";
+      setErrorCode(firstIssue);
       setErrorMessage(translateError(firstIssue));
       return;
     }
@@ -58,13 +64,16 @@ export function ForgotPasswordForm() {
       };
 
       if (!res.ok || !data.ok) {
-        setErrorMessage(translateError(data.code || "GENERIC_ERROR"));
+        const resolvedCode = data.code || "GENERIC_ERROR";
+        setErrorCode(resolvedCode);
+        setErrorMessage(translateError(resolvedCode));
         setIsSubmitting(false);
         return;
       }
 
       window.location.assign(data.redirectTo || "/verify-otp?flow=recovery");
     } catch {
+      setErrorCode("GENERIC_ERROR");
       setErrorMessage(t("errors.GENERIC_ERROR"));
       setIsSubmitting(false);
     }
@@ -94,7 +103,18 @@ export function ForgotPasswordForm() {
             className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5 text-sm text-[#991B1B]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{errorMessage}</span>
+            <div className="space-y-1.5">
+              <p>{errorMessage}</p>
+              {errorCode === "PHONE_NOT_REGISTERED" && (
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-1 font-bold text-[#0F766E] underline underline-offset-2"
+                >
+                  {t("forgot.registerCta")}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
+            </div>
           </div>
         )}
 
