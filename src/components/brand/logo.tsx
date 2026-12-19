@@ -2,10 +2,11 @@ import { cn } from "@/lib/utils";
 
 interface LogoProps {
   dark?: boolean;
+  compact?: boolean;
   className?: string;
 }
 
-export function Logo({ dark = false, className }: LogoProps) {
+export function Logo({ dark = false, compact = false, className }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F766E] text-white shadow-sm ring-1 ring-inset ring-white/15">
@@ -34,14 +35,16 @@ export function Logo({ dark = false, className }: LogoProps) {
           <circle cx="15.5" cy="15.5" r="2" fill="#10B981" />
         </svg>
       </span>
-      <span
-        className={cn(
-          "text-lg font-bold tracking-tight",
-          dark ? "text-white" : "text-[#0B0F19]"
-        )}
-      >
-        Hesabu<span className="text-[#0F766E]">Pay</span>
-      </span>
+      {!compact && (
+        <span
+          className={cn(
+            "text-lg font-bold tracking-tight",
+            dark ? "text-white" : "text-[#0B0F19]"
+          )}
+        >
+          Hesabu<span className="text-[#0F766E]">Pay</span>
+        </span>
+      )}
     </span>
   );
 }

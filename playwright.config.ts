@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { defineConfig, devices } from "@playwright/test";
 
 // Ensure local loopback requests never route through system HTTP_PROXY
@@ -31,7 +32,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npx next dev --turbopack -p 3129",
+    command: "npx next dev -p 3129",
     port: 3129,
     reuseExistingServer: false,
     timeout: 90_000,
@@ -40,9 +41,9 @@ export default defineConfig({
       NODE_ENV: "development",
       OTP_DEV_DISPLAY: "true",
       SMS_PROVIDER: "mock",
-      DATABASE_URL:
-        process.env.DATABASE_URL ||
-        "postgresql://hesabupay@127.0.0.1:5433/hesabupay?schema=public",
+      ...(process.env.DATABASE_URL
+        ? { DATABASE_URL: process.env.DATABASE_URL }
+        : {}),
       AUTH_SECRET:
         "9f4c8e2a1b7d60354e8a9c2f1d7b6e4a8c3f2a1d9b7e5c4f8a2d6b1e9c3a7f5d",
     },

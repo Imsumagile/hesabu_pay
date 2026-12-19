@@ -243,7 +243,24 @@ export function RegisterForm() {
                 onChange={(e) => setPdpaConsent(e.target.checked)}
                 className="mt-0.5 h-5 w-5 shrink-0 rounded border-[#D1D5DB] text-[#0F766E] focus:ring-[#0F766E]"
               />
-              <span>{t("register.pdpaLabel")}</span>
+              <span>
+                {t("register.pdpaLabel")}{" "}
+                <Link
+                  href="/privacy"
+                  target="_blank"
+                  className="font-semibold text-[#0F766E] hover:underline"
+                >
+                  {t("register.privacyLink")}
+                </Link>{" "}
+                &bull;{" "}
+                <Link
+                  href="/terms"
+                  target="_blank"
+                  className="font-semibold text-[#0F766E] hover:underline"
+                >
+                  {t("register.termsLink")}
+                </Link>
+              </span>
             </label>
             {fieldErrors.pdpaConsent && (
               <p className="text-xs font-medium text-[#991B1B]">

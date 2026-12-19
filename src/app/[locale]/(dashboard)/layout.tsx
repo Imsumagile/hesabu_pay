@@ -1,12 +1,11 @@
-import { Link, redirect } from "@/i18n/navigation";
+import { redirect } from "@/i18n/navigation";
 import { getAuthenticatedOwnerFromCookies } from "@/lib/auth";
-import { Logo } from "@/components/brand/logo";
-import { LanguageToggle } from "@/components/marketing/language-toggle";
-import { LogoutButton } from "@/components/dashboard/logout-button";
-import {
-  DashboardMobileBottomNav,
-  DashboardSidebarNav,
-} from "@/components/dashboard/dashboard-nav";
+import { db } from "@/lib/db";
+import { getTodayInDar, parseDateOnly, toDateOnlyString } from "@/lib/dates";
+import { getTranslations } from "next-intl/server";
+import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
+import { DashboardHeader } from "@/components/dashboard/dashboard-header";
+import { MobileBottomNavigation } from "@/components/dashboard/mobile-bottom-nav";
 
 export default async function DashboardLayout({
   children,
@@ -23,35 +22,44 @@ export default async function DashboardLayout({
   }
 
   const activeOwner = owner!;
+  const todayDateObj = parseDateOnly(getTodayInDar());
+  const [tNav, unloggedRows] = await Promise.all([
+    getTranslations("dashboard.nav"),
+    db.dailyObligation.findMany({
+      where: {
+        vehicle: { ownerId: activeOwner.id },
+        date: { lt: todayDateObj },
+        expectedAmount: { gt: 0 },
+        status: "PENDING",
+      },
+      distinct: ["date"],
+      orderBy: { date: "desc" },
+      take: 5,
+      select: { date: true },
+    }),
+  ]);
+
+  const unloggedPastDates = unloggedRows.map((r) => toDateOnlyString(r.date));
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#0B0F19]">
-      {/* Top Control Header */}
-      <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/app" aria-label="Hesabu Pay Dashboard">
-            <Logo />
-          </Link>
+    <div className="flex min-h-screen bg-[#F8FAFC] text-[#0B0F19]">
+      <DashboardSidebar
+        ownerName={activeOwner.name}
+        ownerRoleLabel={tNav("fleetOwner")}
+      />
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <span className="hidden rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] px-3 py-1.5 text-xs font-semibold text-[#374151] sm:inline-block">
-              {activeOwner.name}
-            </span>
-            <LanguageToggle />
-            <LogoutButton />
-          </div>
-        </div>
-      </header>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <DashboardHeader
+          ownerName={activeOwner.name}
+          unloggedPastDates={unloggedPastDates}
+        />
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1">
-        <DashboardSidebarNav />
-
-        <main className="flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-8">
+        <main className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-5 pb-28 sm:px-6 lg:px-8 lg:py-7 lg:pb-10">
           {children}
         </main>
       </div>
 
-      <DashboardMobileBottomNav />
+      <MobileBottomNavigation />
     </div>
   );
 }

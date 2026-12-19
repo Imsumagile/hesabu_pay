@@ -9,7 +9,7 @@ export default async function DailyHesabuEntryPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ date?: string }>;
+  searchParams: Promise<{ date?: string; vehicleId?: string }>;
 }) {
   const { locale } = await params;
   const query = await searchParams;
@@ -32,6 +32,7 @@ export default async function DailyHesabuEntryPage({
       unloggedPastDates={data.unloggedPastDates}
       summary={data.summary}
       vehicles={data.vehicles}
+      initialVehicleId={query.vehicleId}
     />
   );
 }

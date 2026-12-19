@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getFleetVehicleBalancesSql } from "./balance-sql";
 import {
+  addCalendarDays,
   getTodayInDar,
   parseDateOnly,
   toDateOnlyString,
@@ -345,11 +346,68 @@ export async function getDailyEntryData(
   };
 }
 
+export async function getOwnerCollectionTrend(
+  ownerId: string,
+  days: number = 30,
+  now: Date = new Date()
+): Promise<Array<{ date: string; collected: number }>> {
+  const todayStr = getTodayInDar(now);
+  const startStr = addCalendarDays(todayStr, -(days - 1));
+
+  const rows = await db.$queryRaw<
+    Array<{ day: string; collected: bigint }>
+  >(Prisma.sql`
+    WITH payment_effective AS (
+      SELECT
+        p."date",
+        (p."paidAmount" + COALESCE(SUM(a."deltaAmount"), 0))::bigint AS effective_amount
+      FROM "Payment" p
+      INNER JOIN "Vehicle" v ON v."id" = p."vehicleId"
+      LEFT JOIN "Adjustment" a ON a."paymentId" = p."id"
+      WHERE v."ownerId" = ${ownerId}
+        AND p."date" >= ${startStr}::date
+        AND p."date" <= ${todayStr}::date
+      GROUP BY p."id", p."date", p."paidAmount"
+    )
+    SELECT
+      to_char("date", 'YYYY-MM-DD') AS day,
+      COALESCE(SUM(effective_amount), 0)::bigint AS collected
+    FROM payment_effective
+    GROUP BY "date"
+    ORDER BY "date" ASC
+  `);
+
+  const byDay = new Map(rows.map((r) => [r.day, Number(r.collected)]));
+  const series: Array<{ date: string; collected: number }> = [];
+  for (let i = 0; i < days; i++) {
+    const dStr = addCalendarDays(startStr, i);
+    series.push({
+      date: dStr,
+      collected: byDay.get(dStr) ?? 0,
+    });
+  }
+  return series;
+}
+
 export async function getOwnerDashboardSummary(
   ownerId: string,
   now: Date = new Date()
 ) {
-  const dailyData = await getDailyEntryData(ownerId, undefined, now);
+  const [dailyData, collectionTrend30d] = await Promise.all([
+    getDailyEntryData(ownerId, undefined, now),
+    getOwnerCollectionTrend(ownerId, 30, now),
+  ]);
+
+  const scheduledVehicles = dailyData.vehicles.filter(
+    (v) => v.expectedAmount > 0
+  );
+  const paidInFullVehiclesCount = scheduledVehicles.filter(
+    (v) => v.obligationStatus === "PAID"
+  ).length;
+  const todayOutstanding = scheduledVehicles.reduce(
+    (sum, v) => sum + v.remainingAmount,
+    0
+  );
 
   const pendingTodayVehicles = dailyData.vehicles.filter(
     (v) =>
@@ -360,12 +418,16 @@ export async function getOwnerDashboardSummary(
   return {
     todayInDar: dailyData.todayInDar,
     totalVehiclesCount: dailyData.vehicles.length,
+    scheduledVehiclesCount: scheduledVehicles.length,
+    paidInFullVehiclesCount,
     todayExpected: dailyData.summary.expectedForDate,
     todayCollected: dailyData.summary.collectedForDate,
+    todayOutstanding,
     todayPendingVehiclesCount: dailyData.summary.pendingVehiclesForDate,
     totalFleetArrears: dailyData.summary.totalFleetArrears,
     unloggedPastDates: dailyData.unloggedPastDates,
     pendingTodayVehicles,
+    collectionTrend30d,
   };
 }
 

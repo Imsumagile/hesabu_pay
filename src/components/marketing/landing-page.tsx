@@ -415,6 +415,16 @@ export function LandingPage() {
                     {tNav("startFree")}
                   </Link>
                 </li>
+                <li>
+                  <Link href="/privacy" className="hover:text-white">
+                    {tFooter("privacyPolicy")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="hover:text-white">
+                    {tFooter("termsOfService")}
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
