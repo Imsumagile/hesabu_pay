@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Bus, ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { formatTzsAmount } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
 import { PaymentStatusBadge } from "@/components/dashboard/payment-status-badge";
+import { VehicleVisual } from "@/components/fleet/vehicle-visual";
 import { cn } from "@/lib/utils";
 import type { DailyEntryVehicleCard } from "./daily-entry-view";
 import type { PaymentDrawerMode } from "./payment-drawer";
@@ -61,9 +62,7 @@ export function DailyPaymentsTable({
                 >
                   <td className="py-3.5 pr-4">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F7F4] text-[#0F766E]">
-                        <Bus className="h-4 w-4" />
-                      </span>
+                      <VehicleVisual type={v.type} size="sm" decorative />
                       <div>
                         <p className="font-bold text-[#0B0F19]">
                           {v.plateNumber}

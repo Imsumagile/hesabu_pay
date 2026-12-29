@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { VehicleVisual } from "@/components/fleet/vehicle-visual";
 
 interface VehicleOverviewPayload {
   page: number;
@@ -199,12 +200,17 @@ export function VehiclesClient({
                     {data.items.map((v) => (
                       <tr key={v.id} className="hover:bg-slate-50/70">
                         <td className="py-2.5 pr-4">
-                          <p className="font-mono font-semibold text-[#0B0F19]">
-                            {v.plateNumber}
-                          </p>
-                          <p className="font-mono text-[11px] text-slate-400">
-                            {v.id}
-                          </p>
+                          <div className="flex items-center gap-2.5">
+                            <VehicleVisual type={v.type} size="xs" decorative />
+                            <div>
+                              <p className="font-mono font-semibold text-[#0B0F19]">
+                                {v.plateNumber}
+                              </p>
+                              <p className="font-mono text-[11px] text-slate-400">
+                                {v.id}
+                              </p>
+                            </div>
+                          </div>
                         </td>
                         <td className="py-2.5 pr-4 text-xs font-medium">
                           {v.type}

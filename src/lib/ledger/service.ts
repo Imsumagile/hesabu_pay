@@ -95,6 +95,21 @@ export async function ensureOwnerFleetObligations(
   return { createdCount: 0, todayStr };
 }
 
+const RECONCILE_CACHE_TTL_MS = 60_000;
+const reconcileLightCache = new Map<string, number>();
+
+export function invalidateOwnerReconcileCache(ownerId?: string): void {
+  if (!ownerId) {
+    reconcileLightCache.clear();
+    return;
+  }
+  for (const key of reconcileLightCache.keys()) {
+    if (key.startsWith(`${ownerId}:`)) {
+      reconcileLightCache.delete(key);
+    }
+  }
+}
+
 /**
  * Lightweight page-load reconciliation: checks with a single indexed EXISTS query
  * whether any active-agreement vehicle is missing today's DailyObligation row.
@@ -105,6 +120,15 @@ export async function reconcileOwnerObligationsLight(
   now: Date = new Date()
 ): Promise<{ createdCount: number; todayStr: string }> {
   const todayStr = getTodayInDar(now);
+  const cacheKey = `${ownerId}:${todayStr}`;
+  const isLiveMode = process.env.NODE_ENV !== "test";
+
+  if (isLiveMode) {
+    const cachedUntil = reconcileLightCache.get(cacheKey);
+    if (cachedUntil && Date.now() < cachedUntil) {
+      return { createdCount: 0, todayStr };
+    }
+  }
 
   const missingToday = await db.$queryRaw<Array<{ id: string }>>(Prisma.sql`
     SELECT v."id"
@@ -122,10 +146,17 @@ export async function reconcileOwnerObligationsLight(
   `);
 
   if (missingToday.length === 0) {
+    if (isLiveMode) {
+      reconcileLightCache.set(cacheKey, Date.now() + RECONCILE_CACHE_TTL_MS);
+    }
     return { createdCount: 0, todayStr };
   }
 
-  return ensureOwnerFleetObligations(ownerId, now);
+  const result = await ensureOwnerFleetObligations(ownerId, now);
+  if (isLiveMode) {
+    reconcileLightCache.set(cacheKey, Date.now() + RECONCILE_CACHE_TTL_MS);
+  }
+  return result;
 }
 
 export async function ensureAllFleetObligationsForCron(

@@ -22,6 +22,7 @@ import {
   PaymentStatusBadge,
   type PaymentObligationStatus,
 } from "./payment-status-badge";
+import { VehicleVisual } from "@/components/fleet/vehicle-visual";
 
 export interface DashboardPendingVehicle {
   id: string;
@@ -265,9 +266,7 @@ export function DashboardOverviewClient({
                         >
                           <td className="py-3 pr-4">
                             <span className="inline-flex items-center gap-2.5 font-bold text-[#0B0F19]">
-                              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E6F7F4] text-[#0F766E]">
-                                <Bus className="h-4 w-4" />
-                              </span>
+                              <VehicleVisual type={v.type} size="sm" decorative />
                               <span>{v.plateNumber}</span>
                             </span>
                           </td>
@@ -316,9 +315,7 @@ export function DashboardOverviewClient({
                       className="flex min-h-[56px] items-center justify-between gap-3 py-3 transition-colors active:bg-[#F8FAFC]"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F7F4] text-[#0F766E]">
-                          <Bus className="h-5 w-5" />
-                        </span>
+                        <VehicleVisual type={v.type} size="md" decorative />
                         <div className="min-w-0">
                           <p className="truncate text-sm font-bold text-[#0B0F19]">
                             {v.plateNumber}

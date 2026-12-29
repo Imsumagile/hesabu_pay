@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
   ArrowRight,
@@ -96,7 +97,17 @@ export function LandingPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <InteractiveLedgerPreview />
+              <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-lg">
+                <Image
+                  src="/images/marketing/fleet-hero.webp"
+                  alt="Tanzanian commercial transport fleet — Daladala, Bajaji, and Boda Boda"
+                  width={1400}
+                  height={788}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
+                  className="h-auto w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -137,6 +148,16 @@ export function LandingPage() {
                 {tProof("m3Desc")}
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* 3b. Interactive Ledger Preview */}
+        <section
+          id="preview"
+          className="border-b border-[#E5E7EB] bg-white py-12 sm:py-16"
+        >
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <InteractiveLedgerPreview />
           </div>
         </section>
 

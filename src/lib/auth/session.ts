@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { NextRequest } from "next/server";
 import { db } from "@/lib/db";
@@ -63,8 +64,10 @@ export async function getAuthenticatedOwnerFromRequest(
   return validateSessionTokenWithDb(token);
 }
 
-export async function getAuthenticatedOwnerFromCookies(): Promise<AuthenticatedOwner | null> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-  return validateSessionTokenWithDb(token);
-}
+export const getAuthenticatedOwnerFromCookies = cache(
+  async (): Promise<AuthenticatedOwner | null> => {
+    const cookieStore = await cookies();
+    const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+    return validateSessionTokenWithDb(token);
+  }
+);

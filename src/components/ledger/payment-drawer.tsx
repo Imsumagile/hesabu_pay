@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
-  Bus,
   CheckCircle2,
   Loader2,
   Smartphone,
@@ -11,6 +10,7 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+import { VehicleVisual } from "@/components/fleet/vehicle-visual";
 import { Link } from "@/i18n/navigation";
 import { formatDisplayDate, formatTzsAmount } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
@@ -191,9 +191,7 @@ export function PaymentDrawer({
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] px-5 py-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F7F4] text-[#0F766E]">
-              <Bus className="h-5 w-5" />
-            </span>
+            <VehicleVisual type={currentVehicle.type} size="md" decorative />
             <div>
               <h2 className="text-base font-extrabold text-[#0B0F19]">
                 {currentVehicle.plateNumber}

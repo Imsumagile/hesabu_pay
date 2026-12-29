@@ -1,3 +1,4 @@
+import { Prisma, type VehicleType } from "@prisma/client";
 import { db } from "@/lib/db";
 import {
   addCalendarDays,
@@ -5,7 +6,6 @@ import {
   parseDateOnly,
   toDateOnlyString,
 } from "@/lib/dates";
-import { calculateEffectivePaymentAmount } from "@/domain/ledger/calculate-balance";
 import { reconcileOwnerObligationsLight } from "@/lib/ledger/service";
 
 export async function listOwnerExpenses(
@@ -84,46 +84,69 @@ export async function getOwnerFinancialReport(
       ? range.toDate
       : todayStr;
 
-  const fromDateObj = parseDateOnly(fromStr);
-  const toDateObj = parseDateOnly(toStr);
+  const rawRows = await db.$queryRaw<
+    Array<{
+      id: string;
+      plateNumber: string;
+      type: VehicleType;
+      nickname: string | null;
+      expected_hesabu: bigint;
+      collected_hesabu: bigint;
+      total_expenses: bigint;
+    }>
+  >(Prisma.sql`
+    WITH owner_vehicles AS (
+      SELECT "id", "plateNumber", "type", "nickname"
+      FROM "Vehicle"
+      WHERE "ownerId" = ${ownerId}
+    ),
+    ob_agg AS (
+      SELECT o."vehicleId", COALESCE(SUM(o."expectedAmount"), 0)::bigint AS expected_hesabu
+      FROM "DailyObligation" o
+      INNER JOIN owner_vehicles ov ON ov."id" = o."vehicleId"
+      WHERE o."date" >= ${fromStr}::date AND o."date" <= ${toStr}::date
+      GROUP BY o."vehicleId"
+    ),
+    pay_agg AS (
+      SELECT
+        p."vehicleId",
+        (COALESCE(SUM(p."paidAmount"), 0) + COALESCE(SUM(adj."delta_sum"), 0))::bigint AS collected_hesabu
+      FROM "Payment" p
+      INNER JOIN owner_vehicles ov ON ov."id" = p."vehicleId"
+      LEFT JOIN (
+        SELECT "paymentId", SUM("deltaAmount")::bigint AS delta_sum
+        FROM "Adjustment"
+        GROUP BY "paymentId"
+      ) adj ON adj."paymentId" = p."id"
+      WHERE p."date" >= ${fromStr}::date AND p."date" <= ${toStr}::date
+      GROUP BY p."vehicleId"
+    ),
+    exp_agg AS (
+      SELECT e."vehicleId", COALESCE(SUM(e."amount"), 0)::bigint AS total_expenses
+      FROM "Expense" e
+      INNER JOIN owner_vehicles ov ON ov."id" = e."vehicleId"
+      WHERE e."date" >= ${fromStr}::date AND e."date" <= ${toStr}::date
+      GROUP BY e."vehicleId"
+    )
+    SELECT
+      ov."id",
+      ov."plateNumber",
+      ov."type",
+      ov."nickname",
+      COALESCE(ob."expected_hesabu", 0)::bigint AS expected_hesabu,
+      COALESCE(pay."collected_hesabu", 0)::bigint AS collected_hesabu,
+      COALESCE(exp."total_expenses", 0)::bigint AS total_expenses
+    FROM owner_vehicles ov
+    LEFT JOIN ob_agg ob ON ob."vehicleId" = ov."id"
+    LEFT JOIN pay_agg pay ON pay."vehicleId" = ov."id"
+    LEFT JOIN exp_agg exp ON exp."vehicleId" = ov."id"
+    ORDER BY ov."plateNumber" ASC
+  `);
 
-  const vehicles = await db.vehicle.findMany({
-    where: { ownerId },
-    orderBy: { plateNumber: "asc" },
-    include: {
-      obligations: {
-        where: {
-          date: { gte: fromDateObj, lte: toDateObj },
-        },
-        select: { expectedAmount: true },
-      },
-      payments: {
-        where: {
-          date: { gte: fromDateObj, lte: toDateObj },
-        },
-        include: {
-          adjustments: { select: { deltaAmount: true } },
-        },
-      },
-      expenses: {
-        where: {
-          date: { gte: fromDateObj, lte: toDateObj },
-        },
-        select: { amount: true },
-      },
-    },
-  });
-
-  const rows = vehicles.map((v) => {
-    const expectedHesabu = v.obligations.reduce(
-      (sum, o) => sum + o.expectedAmount,
-      0
-    );
-    const collectedHesabu = v.payments.reduce(
-      (sum, p) => sum + calculateEffectivePaymentAmount(p),
-      0
-    );
-    const totalExpenses = v.expenses.reduce((sum, e) => sum + e.amount, 0);
+  const rows = rawRows.map((v) => {
+    const expectedHesabu = Number(v.expected_hesabu);
+    const collectedHesabu = Number(v.collected_hesabu);
+    const totalExpenses = Number(v.total_expenses);
     const netProfit = collectedHesabu - totalExpenses;
     const collectionRatePct =
       expectedHesabu > 0

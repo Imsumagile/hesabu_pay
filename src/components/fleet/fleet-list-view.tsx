@@ -18,6 +18,7 @@ import {
   AgreementFields,
   type AgreementDraft,
 } from "@/components/fleet/agreement-fields";
+import { VehicleVisual } from "@/components/fleet/vehicle-visual";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -247,29 +248,47 @@ export function FleetListView({
             )}
 
             <form onSubmit={handleCreateVehicle} noValidate className="space-y-6">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="veh-type">{t("createForm.typeLabel")}</Label>
-                  <select
-                    id="veh-type"
-                    value={type}
-                    onChange={(e) =>
-                      setType(
-                        e.target.value as
-                          | "BODA"
-                          | "BAJAJI"
-                          | "DALADALA"
-                          | "OTHER"
-                      )
+              <div className="space-y-2">
+                <Label id="veh-type-label">{t("createForm.typeLabel")}</Label>
+                <div
+                  role="radiogroup"
+                  aria-labelledby="veh-type-label"
+                  className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+                >
+                  {(["BODA", "BAJAJI", "DALADALA", "OTHER"] as const).map(
+                    (opt) => {
+                      const isSelected = type === opt;
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          role="radio"
+                          aria-checked={isSelected}
+                          onClick={() => setType(opt)}
+                          className={cn(
+                            "flex flex-col items-center justify-center gap-2 rounded-xl border p-3 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40",
+                            isSelected
+                              ? "border-[#0F766E] bg-[#E6F7F4]/70 text-[#0F766E] ring-2 ring-[#0F766E]/20"
+                              : "border-[#E5E7EB] bg-white text-[#0B0F19] hover:border-[#0F766E]/40 hover:bg-[#F8FAFC]"
+                          )}
+                        >
+                          <VehicleVisual
+                            type={opt}
+                            size="lg"
+                            decorative
+                            framed={false}
+                          />
+                          <span className="text-xs font-bold leading-tight">
+                            {t(`types.${opt}`)}
+                          </span>
+                        </button>
+                      );
                     }
-                    className="flex h-12 w-full rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-base text-[#0B0F19] shadow-sm focus-visible:border-[#0F766E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/20"
-                  >
-                    <option value="BODA">{t("types.BODA")}</option>
-                    <option value="BAJAJI">{t("types.BAJAJI")}</option>
-                    <option value="DALADALA">{t("types.DALADALA")}</option>
-                    <option value="OTHER">{t("types.OTHER")}</option>
-                  </select>
+                  )}
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
                 <div className="space-y-1.5">
                   <Label htmlFor="veh-plate">{t("createForm.plateLabel")}</Label>
@@ -438,19 +457,22 @@ export function FleetListView({
               className="flex flex-col justify-between transition-colors hover:border-[#0F766E]/50"
             >
               <CardHeader className="pb-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="inline-block rounded-md bg-[#F3F4F6] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#374151]">
-                      {t(`types.${vehicle.type}`)}
-                    </span>
-                    <CardTitle className="font-financial mt-2 text-xl font-extrabold tracking-tight text-[#0B0F19]">
-                      {vehicle.plateNumber}
-                    </CardTitle>
-                    {vehicle.nickname && (
-                      <p className="mt-0.5 text-sm font-medium text-[#4B5563]">
-                        {vehicle.nickname}
-                      </p>
-                    )}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <VehicleVisual type={vehicle.type} size="lg" decorative />
+                    <div>
+                      <span className="inline-block rounded-md bg-[#F3F4F6] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#374151]">
+                        {t(`types.${vehicle.type}`)}
+                      </span>
+                      <CardTitle className="font-financial mt-1.5 text-xl font-extrabold tracking-tight text-[#0B0F19]">
+                        {vehicle.plateNumber}
+                      </CardTitle>
+                      {vehicle.nickname && (
+                        <p className="mt-0.5 text-sm font-medium text-[#4B5563]">
+                          {vehicle.nickname}
+                        </p>
+                      )}
+                    </div>
                   </div>
                   <Badge variant={statusBadgeVariant(vehicle.status)}>
                     {t(`statuses.${vehicle.status}`)}

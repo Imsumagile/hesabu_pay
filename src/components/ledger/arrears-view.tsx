@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { VehicleVisual } from "@/components/fleet/vehicle-visual";
 
 export interface ArrearsVehicleItem {
   id: string;
@@ -196,27 +197,30 @@ export function ArrearsView({
               >
                 <CardHeader className="pb-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="rounded bg-[#F3F4F6] px-2 py-0.5 text-[11px] font-bold uppercase text-[#374151]">
-                          {tFleet(`types.${v.type}`)}
-                        </span>
-                        <CardTitle className="font-financial text-xl font-extrabold text-[#0B0F19]">
-                          {v.plateNumber}
-                        </CardTitle>
-                        {v.overdueDaysCount > 0 && (
-                          <Badge variant="missed">
-                            {t("overdueDaysBadge", {
-                              count: v.overdueDaysCount,
-                            })}
-                          </Badge>
+                    <div className="flex items-start gap-3">
+                      <VehicleVisual type={v.type} size="md" decorative />
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="rounded bg-[#F3F4F6] px-2 py-0.5 text-[11px] font-bold uppercase text-[#374151]">
+                            {tFleet(`types.${v.type}`)}
+                          </span>
+                          <CardTitle className="font-financial text-xl font-extrabold text-[#0B0F19]">
+                            {v.plateNumber}
+                          </CardTitle>
+                          {v.overdueDaysCount > 0 && (
+                            <Badge variant="missed">
+                              {t("overdueDaysBadge", {
+                                count: v.overdueDaysCount,
+                              })}
+                            </Badge>
+                          )}
+                        </div>
+                        {v.nickname && (
+                          <p className="mt-1 text-xs text-[#4B5563]">
+                            {v.nickname}
+                          </p>
                         )}
                       </div>
-                      {v.nickname && (
-                        <p className="mt-1 text-xs text-[#4B5563]">
-                          {v.nickname}
-                        </p>
-                      )}
                     </div>
 
                     <p

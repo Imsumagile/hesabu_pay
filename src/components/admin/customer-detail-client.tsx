@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { VehicleVisual } from "@/components/fleet/vehicle-visual";
 
 export interface CustomerDetailPayload {
   account: {
@@ -468,7 +469,10 @@ export function CustomerDetailClient({
                           {v.id}
                         </td>
                         <td className="py-2.5 pr-4 font-mono font-semibold">
-                          {v.plateNumber}
+                          <span className="inline-flex items-center gap-2.5">
+                            <VehicleVisual type={v.type} size="xs" decorative />
+                            <span>{v.plateNumber}</span>
+                          </span>
                         </td>
                         <td className="py-2.5 pr-4 text-xs">{v.type}</td>
                         <td className="py-2.5 pr-4">

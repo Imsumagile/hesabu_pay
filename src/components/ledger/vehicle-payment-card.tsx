@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Bus, MoreHorizontal } from "lucide-react";
+import { MoreHorizontal } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { formatTzsAmount } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
 import { PaymentStatusBadge } from "@/components/dashboard/payment-status-badge";
+import { VehicleVisual } from "@/components/fleet/vehicle-visual";
 import type { DailyEntryVehicleCard } from "./daily-entry-view";
 import type { PaymentDrawerMode } from "./payment-drawer";
 
@@ -36,9 +37,7 @@ export function VehiclePaymentCard({
       {/* Top Row: Vehicle Icon, Plate, Driver, Status Badge */}
       <div className="flex items-start justify-between gap-2.5">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F7F4] text-[#0F766E]">
-            <Bus className="h-5 w-5" />
-          </span>
+          <VehicleVisual type={vehicle.type} size="md" decorative />
           <div className="min-w-0">
             <p className="truncate text-base font-extrabold text-[#0B0F19]">
               {vehicle.plateNumber}

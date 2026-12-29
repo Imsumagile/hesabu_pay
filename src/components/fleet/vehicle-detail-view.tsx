@@ -23,6 +23,7 @@ import {
   AgreementFields,
   type AgreementDraft,
 } from "@/components/fleet/agreement-fields";
+import { VehicleVisual } from "@/components/fleet/vehicle-visual";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -493,19 +494,28 @@ export function VehicleDetailView({
       {/* Obsidian Control Header */}
       <div className="rounded-2xl border border-[#1F2937] bg-[#0B0F19] p-6 text-white sm:p-7">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-          <div>
-            <span className="inline-block rounded-md border border-slate-700 bg-[#111827] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#10B981]">
-              {t(`types.${vehicle.type}`)}
-            </span>
-            <h1
-              data-testid="detail-plate-heading"
-              className="font-financial mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
-            >
-              {vehicle.plateNumber}
-            </h1>
-            {vehicle.nickname && (
-              <p className="mt-1 text-sm text-slate-300">{vehicle.nickname}</p>
-            )}
+          <div className="flex items-center gap-4">
+            <VehicleVisual
+              type={vehicle.type}
+              size="xl"
+              priority
+              decorative
+              className="border-slate-700 bg-white/95"
+            />
+            <div>
+              <span className="inline-block rounded-md border border-slate-700 bg-[#111827] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#10B981]">
+                {t(`types.${vehicle.type}`)}
+              </span>
+              <h1
+                data-testid="detail-plate-heading"
+                className="font-financial mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
+              >
+                {vehicle.plateNumber}
+              </h1>
+              {vehicle.nickname && (
+                <p className="mt-1 text-sm text-slate-300">{vehicle.nickname}</p>
+              )}
+            </div>
           </div>
 
           <Button

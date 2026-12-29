@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { VehicleVisual } from "@/components/fleet/vehicle-visual";
 
 interface ExpensesViewProps {
   todayInDar: string;
@@ -367,19 +368,22 @@ export function ExpensesView({
                   key={exp.id}
                   className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] p-3.5 text-sm"
                 >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-financial font-extrabold text-[#0B0F19]">
-                        {exp.plateNumber}
-                      </span>
-                      <span className="rounded bg-[#F3F4F6] px-2 py-0.5 text-xs font-semibold text-[#374151]">
-                        {tFleet(`expenseCategories.${exp.category}`)}
-                      </span>
+                  <div className="flex items-center gap-3">
+                    <VehicleVisual type={exp.vehicleType} size="xs" decorative />
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-financial font-extrabold text-[#0B0F19]">
+                          {exp.plateNumber}
+                        </span>
+                        <span className="rounded bg-[#F3F4F6] px-2 py-0.5 text-xs font-semibold text-[#374151]">
+                          {tFleet(`expenseCategories.${exp.category}`)}
+                        </span>
+                      </div>
+                      <p className="font-financial mt-0.5 text-xs text-[#6B7280]">
+                        {formatDisplayDate(exp.date)}
+                        {exp.note ? ` • ${exp.note}` : ""}
+                      </p>
                     </div>
-                    <p className="font-financial mt-0.5 text-xs text-[#6B7280]">
-                      {formatDisplayDate(exp.date)}
-                      {exp.note ? ` • ${exp.note}` : ""}
-                    </p>
                   </div>
                   <span className="font-financial text-base font-extrabold text-[#0B0F19]">
                     TZS {formatTzsAmount(exp.amount)}/=
